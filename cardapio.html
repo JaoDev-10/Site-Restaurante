@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cardápio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cardapio.css" />
+  <link rel="stylesheet" href="chatbot.css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <header class="topo-do-site">
+    <div class="logo">
+      <a href="index.html"><img src="img/logo restaurante definitivo - Editado.png"></a>
+    </div>
+
+    <div class="barra-pesquisa">
+      <input type="text" id="pesquisa" placeholder="Buscar no cardápio..." />
+      <i class="fas fa-search"></i>
+    </div>
+
+    <nav class="menu">
+      <a href="#" id="filtro-comida" class="ativo">Pratos Principais</a>
+      <a href="#" id="filtro-sobremesa">Sobremesas</a>
+      <a href="#" id="filtro-bebida">Bebidas</a>
+
+      <div class="carrinho">
+        <h2><i class="fas fa-shopping-cart"></i> Carrinho (<span id="quantidade-itens">0</span> itens)</h2>
+        <ul id="lista-carrinho"></ul>
+        <p><strong>Total:</strong> R$ <span id="total">0.00</span></p>
+        <button id="finalizar">Finalizar Pedido</button>
+      </div>
+    </nav>
+  </header>
+
+  <section id="cardapio" class="cardapio">
+    <h2>Conheça nosso Cardápio!</h2>
+
+    <div class="cardapio-grid">
+      <!-- Os itens do cardápio serão inseridos aqui dinamicamente pelo JavaScript -->
+    </div>
+  </section>
+
+  <footer class="rodape-nordestino">
+    <div class="container">
+      <!-- Sobre -->
+      <div class="footer-column">
+        <h3>Sabor da Terra</h3>
+        <p>Com sabores autênticos do sertão, o Sabor da Terra traz à mesa o melhor da culinária nordestina. Pratos
+          típicos, ingredientes regionais e aquele tempero arretado de bom!</p>
+      </div>
+
+      <!-- Contato -->
+      <div class="footer-column">
+        <h3>Contato</h3>
+        <p><i class="bi bi-telephone"></i> (89) 99999-9999</p>
+        <p><i class="bi bi-envelope"></i> contato@sabordaterra.com</p>
+        <p><i class="bi bi-geo-alt"></i> Av. dos Jardins Reais, 1188 - Bairro Villa Belle
+          São Veríssimo - SP CEP: 01478-990</p>
+      </div>
+
+      <!-- Horário -->
+      <div class="footer-column">
+        <h3>Horário de Funcionamento</h3>
+        <p>Seg a Sex: 11h - 22h</p>
+        <p>Sáb e Dom: 12h - 23h</p>
+      </div>
+
+      <!-- Redes Sociais -->
+      <div class="footer-column">
+        <h3>Redes Sociais</h3>
+        <div class="social-icons">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Formas de pagamento -->
+      <div class="footer-column">
+        <h3>Formas de Pagamento</h3>
+        <div class="pagamento-icons">
+          <img src="https://img.icons8.com/color/48/visa.png" alt="Visa" title="Visa" />
+          <img src="https://img.icons8.com/color/48/mastercard-logo.png" alt="MasterCard" title="MasterCard" />
+          <img src="https://img.icons8.com/color/48/pix.png" alt="Pix" title="Pix" />
+          <img src="https://img.icons8.com/color/48/money.png" alt="Dinheiro" title="Dinheiro" />
+        </div>
+      </div>
+
+      <h3>Este site é protegido e acelerado por Cloudflare®</h3>
+      <img src="img/Captura_de_tela_2025-08-07_145725-removebg-preview.png" alt="Protegido por Cloudflare"
+        class="img-segurança">
+    </div>
+
+    <div class="newsletter-footer">
+      <h3>Assine nossa Newsletter</h3>
+      <p>Receba novidades, promoções e eventos diretamente no seu e-mail!</p>
+      <form id="newsletter-form">
+      <input type="email" id="newsletter-email" placeholder="Digite seu e-mail" required>
+      <button type="submit">Assinar</button>
+      </form>
+      <p id="newsletter-message"></p>
+    </div>
+
+      <div class="footer-bottom">
+        <p class="texto-footer">&copy; 2025 Sabor da Terra. Todos os direitos reservados.</p>
+      </div>
+  </footer>
+
+
+
+<a href="https://api.whatsapp.com/send?phone=SEUNUMERO" class="whatsapp-flutuante" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="Ícone do WhatsApp">
+</a>
+
+
+
+<!-- Modal de Finalização -->
+<div id="modal-finalizacao">
+  
+  <div class="modal-finalizacao-content">
+    <h3>Finalizar Pedido</h3>
+
+    <p><strong>Entrega ou Retirada?</strong></p>
+    <label><input type="radio" name="entrega" value="Entrega" checked> Entrega</label>
+    <label><input type="radio" name="entrega" value="Retirada"> Retirada</label>
+
+    <div id="campo-endereco" style="margin-top:10px;">
+      <input type="text" id="endereco" placeholder="Digite seu endereço" style="width:100%; padding:5px;">
+    </div>
+
+    <p style="margin-top:10px;"><strong>Forma de Pagamento:</strong></p>
+    <label><input type="radio" name="pagamento" value="Pix" checked> Pix</label>
+    <label><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+    <label><input type="radio" name="pagamento" value="Cartão"> Cartão</label>
+    <div id="campo-troco" style="display:none; margin-top:10px;">
+    <p>Precisa de troco para quanto?</p>
+    <input type="number" id="valor-pago" placeholder="Ex: 50,00" style="width:100%; padding:5px;">
+    </div>
+
+    <button id="confirmar-pedido" style="margin-top:15px; width:100%; padding:10px; background:green; color:#fff; border:none; border-radius:6px;">
+      Confirmar Pedido
+    </button>
+    <button id="cancelar-pedido" style="margin-top:10px; width:100%; padding:10px; background:red; color:#fff; border:none; border-radius:6px;">
+      Cancelar
+    </button>
+  </div>
+</div>
+<script src="cardapio.js"></script>
+<!-- Chatbot da Dona Zefa -->
+<button class="chatbot-toggler">
+  <span class="bi bi-chat-dots"></span>
+  <span class="bi bi-x-lg"></span>
+</button>
+<div class="chatbot">
+  <header>
+    <img src="img/dona-zefa.jpg" alt="Dona Zefa" onerror="this.style.display='none'; this.onerror=null;">
+    <h2>Dona Zefa</h2>
+  </header>
+  <ul class="chatbox">
+    <li class="chat incoming">
+      <p>Olá, meu fio! Seja bem-vindo ao Sabor da Terra. Em que posso lhe ajudar hoje?</p>
+    </li>
+  </ul>
+  <div class="chat-input">
+    <textarea placeholder="Digite sua mensagem..." required></textarea>
+    <span class="bi bi-send-fill"></span>
+  </div>
+</div>
+<script src="chatbot.js"></script>
+</body>
+</html>

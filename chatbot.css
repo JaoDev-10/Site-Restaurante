@@ -1,0 +1,188 @@
+/* Ícone flutuante do Chatbot */
+.chatbot-toggler {
+  position: fixed;
+  bottom: 20px;
+  right: 100px; /* Movido para não sobrepor o ícone do WhatsApp */
+  width: 60px;
+  height: 60px;
+  background-color: #370B01;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 999;
+  transition: transform 0.3s ease;
+}
+
+.chatbot-toggler:hover {
+  transform: scale(1.1);
+}
+
+.chatbot-toggler span {
+  position: absolute;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Lógica para trocar os ícones de chat e fechar */
+.chatbot-toggler .bi-chat-dots {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+.chatbot-toggler .bi-x-lg {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+.show-chatbot .chatbot-toggler .bi-chat-dots {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+.show-chatbot .chatbot-toggler .bi-x-lg {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+/* Janela do Chatbot */
+.chatbot {
+  position: fixed;
+  right: 20px;
+  bottom: 100px;
+  width: 90%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 0 128px 0 rgba(0,0,0,0.1), 0 32px 64px -48px rgba(0,0,0,0.5);
+  transform: scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  transform-origin: bottom right;
+  z-index: 1000;
+  display: flex;
+  max-height: calc(100vh - 120px); /* Garante que o chat não passe da tela */
+  flex-direction: column;
+}
+
+.show-chatbot .chatbot {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chatbot header {
+  background: #370B01;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-radius: 15px 15px 0 0;
+}
+
+.chatbot header img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #EED8AE;
+}
+
+.chatbot header h2 {
+  color: #EED8AE;
+  font-size: 1.4rem;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
+
+.chatbot .chatbox {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 30px 20px 20px;
+  color: #333;
+  background-color: #f7f2e9;
+}
+
+.chatbox .chat {
+  display: flex;
+  margin-bottom: 15px;
+}
+
+.chatbox .chat p {
+  max-width: 85%;
+  font-size: 0.95rem;
+  padding: 12px 16px;
+  word-wrap: break-word;
+  text-align: left;
+}
+
+/* Mensagem da Dona Zefa (incoming) */
+.chatbox .incoming p {
+  color: #370B01;
+  background: #fff;
+  border: 1px solid #EED8AE;
+  border-radius: 10px 10px 10px 0;
+}
+
+/* Mensagem do usuário (outgoing) */
+.chatbox .outgoing {
+  justify-content: flex-end;
+}
+.chatbox .outgoing p {
+  color: #fff;
+  background: #ddb55f;
+  border-radius: 10px 10px 0 10px;
+}
+
+.chatbot .chat-input {
+  display: flex;
+  gap: 5px;
+  background: #fff;
+  padding: 5px 20px;
+  border-top: 1px solid #ddd;
+  border-radius: 0 0 15px 15px;
+}
+
+.chat-input textarea {
+  height: 55px;
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  resize: none;
+  padding: 16px 15px 16px 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.chat-input span {
+  align-self: center;
+  height: 55px;
+  line-height: 55px;
+  color: #370B01;
+  font-size: 1.5rem;
+  cursor: pointer;
+  visibility: hidden;
+  transition: color 0.2s;
+}
+.chat-input span:hover {
+    color: #ddb55f;
+}
+
+.chat-input textarea:valid ~ span {
+  visibility: visible;
+}
+
+/* Empilha os ícones flutuantes no mobile */
+@media (max-width: 768px) {
+    .chatbot-toggler {
+        right: 15px;
+        bottom: 85px; /* Posição acima do ícone do WhatsApp (15px + 60px + 10px) */
+    }
+
+    .chatbot {
+        right: 15px;
+        bottom: 155px; /* Posição acima do botão do chatbot (85px + 60px + 10px) */
+        width: calc(100% - 30px);
+    }
+}
